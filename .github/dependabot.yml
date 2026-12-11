@@ -1,0 +1,43 @@
+version: 2
+
+updates:
+  # Single Gradle build: root settings.gradle includes every module (and buildSrc
+  # is picked up from "/"), so one entry avoids duplicate PRs per subproject.
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      gradle-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+      # Minor/patch bundled into one PR; majors match no group, so each opens its
+      # own PR and can be reviewed (or ignored) independently.
+      gradle-minor-patch:
+        applies-to: version-updates
+        update-types:
+          - minor
+          - patch
+        patterns:
+          - "*"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "chore(ci)"
+    groups:
+      actions-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+      actions-version:
+        applies-to: version-updates
+        patterns:
+          - "*"
