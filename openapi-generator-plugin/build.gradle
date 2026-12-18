@@ -16,7 +16,7 @@ dependencies {
     implementation 'org.openapitools:openapi-generator-gradle-plugin:7.14.0'
     implementation 'io.swagger.core.v3:swagger-models:2.2.31'
     testImplementation(platform('org.junit:junit-bom:5.10.3'))
-    testImplementation('org.junit.jupiter:junit-jupiter:5.10.3')
+    testImplementation('org.junit.jupiter:junit-jupiter:6.1.3')
 }
 
 
