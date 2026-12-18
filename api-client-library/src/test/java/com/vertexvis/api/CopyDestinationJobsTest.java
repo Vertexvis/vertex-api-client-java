@@ -238,7 +238,7 @@ public class CopyDestinationJobsTest {
             server.enqueue(new MockResponse()
                 .setResponseCode(201)
                 .addHeader("Content-Type", "application/vnd.api+json")
-                .addHeader("location", baseUrl + "/copy-destination-jobs/" + destJobId + "/upload-urls")
+                .addHeader("location", baseUrl + "/copy-destination-jobs/" + destJobId)
                 .setBody("{"
                     + "\"data\":["
                     + "{"
